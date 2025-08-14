@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>To-Do List with localStorage & Clear All</title>
+<style>
+  body {
+    font-family: Arial, sans-serif;
+    background: #f4f4f4;
+    margin: 0;
+    padding: 20px;
+    display: flex;
+    justify-content: center;
+  }
+
+  .todo-container {
+    background: white;
+    padding: 149px;
+    border-radius: 10px;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+    width: 100%;
+    max-width: 400px;
+  }
+
+  h2 {
+    text-align: center;
+    color: #333;
+    top: 30px;
+  }
+
+  .input-group {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 10px;
+  }
+
+  input[type="text"] {
+    flex: 1;
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    font-size: 16px;
+  }
+
+  button {
+    padding: 10px 15px;
+    background: black;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+  }
+
+  button:hover {
+    background: #0056b3;
+  }
+
+  #warning {
+    color: red;
+    font-size: 14px;
+    margin-bottom: 8px;
+    display: none;
+  }
+
+  ul {
+    list-style: none;
+    padding: 0;
+  }
+
+  ul li {
+    background: #f9f9f9;
+    padding: 10px;
+    margin-bottom: 8px;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: background 0.3s;
+  }
+
+  ul li:hover {
+    background: #ffe082;
+  }
+
+  .counter {
+    margin-top: 10px;
+    text-align: right;
+    font-weight: bold;
+    color: #555;
+  }
+
+  
+  .clear-all-btn {
+    background: blue;
+    margin-top: 10px;
+    width: 100%;
+  }
+  .clear-all-btn:hover {
+    background: #cc0000;
+  }
+
+ 
+  @media (max-width: 500px) {
+    .input-group {
+      flex-direction: column;
+    }
+    button {
+      width: 100%;
+    }
+  }
+</style>
+</head>
+<body>
+
+<div class="todo-container">
+  <h2>📝 My To-Do List</h2>
+
+  <div class="input-group">
+    <input type="text" id="taskInput" placeholder="Enter a task...">
+    <button id="addTaskBtn">Add Task</button>
+  </div>
+
+  <div id="warning">⚠ Please enter a task before adding.</div>
+
+  <ul id="taskList"></ul>
+
+  <div class="counter">Tasks remaining: <span id="taskCount">0</span></div>
+
+  <button id="clearAllBtn" class="clear-all-btn">Clear All Tasks</button>
+</div>
+
+<script>
+  const input = document.getElementById('taskInput');
+  const addBtn = document.getElementById('addTaskBtn');
+  const clearAllBtn = document.getElementById('clearAllBtn');
+  const taskList = document.getElementById('taskList');
+  const warning = document.getElementById('warning');
+  const taskCount = document.getElementById('taskCount');
+
+  // Load tasks from localStorage
+  function loadTasks() {
+    const storedTasks = JSON.parse(localStorage.getItem('tasks')) || [];
+    storedTasks.forEach(task => {
+      createTaskElement(task);
+    });
+    updateCounter();
+  }
+
+
+  function saveTasks() {
+    const tasks = [];
+    document.querySelectorAll('#taskList li').forEach(li => {
+      tasks.push(li.textContent);
+    });
+    localStorage.setItem('tasks', JSON.stringify(tasks));
+  }
+
+  
+  function createTaskElement(taskText) {
+    const li = document.createElement('li');
+    li.textContent = taskText;
+
+    li.addEventListener('click', function () {
+      li.remove();
+      saveTasks();
+      updateCounter();
+    });
+
+    taskList.appendChild(li);
+  }
+
+  
+  function addTask() {
+    const taskText = input.value.trim();
+
+    if (taskText === '') {
+      warning.style.display = 'block';
+      return;
+    }
+
+    warning.style.display = 'none';
+
+    createTaskElement(taskText);
+    saveTasks();
+    input.value = '';
+    updateCounter();
+  }
+
+ 
+  function updateCounter() {
+    taskCount.textContent = taskList.children.length;
+  }
+
+  
+  function clearAllTasks() {
+    taskList.innerHTML = '';
+    localStorage.removeItem('tasks');
+    updateCounter();
+  }
+
+  
+  addBtn.addEventListener('click', addTask);
+  input.addEventListener('keypress', function (e) {
+    if (e.key === 'Enter') {
+      addTask();
+    }
+  });
+  clearAllBtn.addEventListener('click', clearAllTasks);
+
+  
+  loadTasks();
+</script>
+
+</body>
+</html>

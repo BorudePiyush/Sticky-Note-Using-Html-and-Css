@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+            <meta charset="UTF-8">
+            <meta name="viewport" content="width=device-width, initial-scale=1.0">
+            <title>Document</title>
+            <style>
+  body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background-color: #f2f2f2;
+  }
+
+
+  header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    background: #333;
+    color: white;
+    padding: 15px;
+    font-size: 20px;
+    text-align: center;
+    z-index: 1000;
+  }
+
+  
+  .container {
+    position: relative;
+    padding: 80px 20px 20px; 
+    max-width: 800px;
+    margin: auto;
+  }
+
+ 
+  .sticky-note {
+    position: sticky;
+    top: 60px; 
+    background: rgb(255, 217, 0);
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+    min-height: 120px;
+  }
+
+  .sticky-note h3{
+            margin-top: 30px;
+            font-size: 20px;
+            font-style: italic;
+  }
+
+  .reminder-list ul{
+    list-style-type: none;
+    padding: 40px;
+    font-size: 20px;
+    font-style: italic;
+  }
+
+  .sticky-note p{
+            margin-top: 10px;
+            font-size: 20px;
+  }
+
+  
+  .clear-btn {
+    position: absolute;
+    bottom: 10px;
+    right: 10px;
+    background: #ff4d4d;
+    color: white;
+    border: none;
+    padding: 8px 14px;
+    cursor: pointer;
+    border-radius: 5px;
+  }
+
+  .clear-btn:hover {
+    background: grey;
+  }
+
+  
+  .content p {
+    background: white;
+    margin: 10px 0;
+    padding: 10px;
+    border-radius: 5px;
+  }
+</style>
+</head>
+<body>
+            <header>My Reminders</header>
+
+<div class="container">
+  <div class="sticky-note">
+    <h3>Today's Tasks</h3>
+    <ul id="reminder-list">
+      <li>Do Some Homework</li>
+      <li>Bike Servicing</li>
+      <li>Finish project</li>
+      <li>Clean the Wardrobe</li>
+      <li>Buy Some Clothes</li>
+    </ul>
+    <button class="clear-btn" onclick="clearAll()">Clear All</button>
+  </div>
+
+  
+  <div class="content">
+    <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit.</p>
+    <p>Vestibulum at quam vel nisi hendrerit laoreet.</p>
+    <p>Phasellus euismod erat a lorem interdum feugiat.</p>
+    <p>Sed dictum metus eget mauris malesuada, sed sagittis erat tempor.</p>
+    <p>Curabitur tincidunt velit ac nisi dictum, a ultrices odio varius.</p>
+    <p>Integer suscipit elit in elit venenatis, nec elementum odio fermentum.</p>
+    <p>Praesent rhoncus augue at magna laoreet posuere.</p>
+    <p>Sed sodales mauris sit amet lectus suscipit, vel fermentum nisl tristique.</p>
+    <p>Aliquam erat volutpat. Suspendisse potenti.</p>
+    <p>Nunc nec dolor viverra, pulvinar sapien sed, suscipit nisl.</p>
+    <p>Lorem ipsum dolor sit amet consectetur, adipisicing elit. Maiores adipisci voluptatum minima pariatur beatae rerum neque officiis facilis voluptatibus magni. Sapiente, corporis dicta natus rerum error quis nisi voluptas a ea eius pariatur ipsum tempora nobis. Sequi qui aliquid veniam, sit corrupti libero sapiente error beatae ullam, in quae cum nam laboriosam fugit ex, dignissimos vitae unde est perferendis laborum eligendi voluptatem? Mollitia illo saepe enim, aliquam delectus in est ipsum, quia fugiat illum sit quos vero consectetur tempore officia suscipit quisquam. Placeat minus incidunt minima enim suscipit quasi beatae. Itaque natus doloremque corrupti hic officia nobis reiciendis eligendi perspiciatis alias beatae? Hic nemo dolorum culpa quis temporibus, accusantium suscipit tenetur eius doloremque assumenda sequi necessitatibus nam dolore inventore aut quaerat voluptatibus odit libero in numquam modi. Accusamus quas quo iste sit beatae, provident placeat eligendi. Possimus nisi, aliquam molestias pariatur, doloribus atque delectus eos ducimus odio neque magnam vel, doloremque perspiciatis? Dignissimos unde vel, consectetur, reprehenderit quod error harum accusamus eos distinctio reiciendis commodi. Harum quidem esse, ad accusantium accusamus incidunt quaerat nesciunt? Harum exercitationem repellendus quia cum ab voluptatem consequatur quae expedita error laborum, ut doloribus rerum qui ullam maxime perferendis sit voluptatum deleniti odio omnis amet. Laudantium.</p>
+    <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Nesciunt, fugit reiciendis in ullam mollitia suscipit, corporis deserunt sapiente, modi at distinctio officiis ut possimus totam qui minima veritatis quae sunt molestias voluptas nulla repellendus pariatur! Enim culpa accusantium in eveniet modi harum doloremque rem labore, eos molestiae laborum quisquam voluptatem id quis! Quasi cupiditate recusandae quo eos maxime et repellat impedit reiciendis rem tenetur dolore magni quisquam eligendi possimus similique perspiciatis quas esse ad, veritatis suscipit? Error sapiente, officia hic, rem impedit animi, tempora fugit a mollitia beatae dolorum minima incidunt ipsa praesentium ipsam fuga aliquid molestias fugiat minus! Ea animi quis adipisci minima quidem. Recusandae illo quasi distinctio fugit dolorem ipsum doloremque harum maxime numquam neque iusto delectus ratione earum asperiores nulla est nisi facilis, iure, accusantium facere vitae, voluptatum ullam? Perspiciatis laboriosam necessitatibus animi vero. Sit doloribus optio ducimus dignissimos! Sapiente qui, ad magnam velit delectus quam facere temporibus similique placeat id exercitationem impedit sequi asperiores distinctio error libero voluptas natus eos ab veritatis nisi suscipit! Saepe enim dolorem officiis pariatur nisi dignissimos, doloremque fugiat, est et consequuntur, sed molestiae? Nemo nisi id provident dolorum consequuntur autem optio, dolore similique iure a vero numquam assumenda architecto reprehenderit impedit ipsam modi voluptates mollitia cum nam soluta magnam repellat rerum inventore! Asperiores suscipit sapiente officia cupiditate corporis quasi qui tempore dolores excepturi, ab labore? Animi placeat commodi voluptatem rerum id dignissimos, sequi officiis cupiditate vel accusamus error omnis facilis ab suscipit aliquid facere dolores delectus amet beatae debitis sit dolore repellendus. Minus eveniet rerum, ea consequuntur maxime ipsam velit et, sint unde praesentium ipsum atque vitae? Eum unde, culpa, placeat impedit sit, possimus quas nesciunt exercitationem cupiditate perferendis cum aliquam libero doloribus at ad? Quaerat, perferendis? Quo repudiandae quis doloremque excepturi error veniam praesentium obcaecati distinctio illo incidunt quas alias cupiditate nesciunt, vitae, temporibus perspiciatis corrupti tenetur doloribus hic tempora quia! Vitae, voluptas vel cupiditate aut delectus facilis accusamus porro error aliquam officiis esse hic. Inventore aliquid illo voluptate eligendi explicabo. Id quibusdam cumque, accusantium rerum velit, dolor eaque impedit atque nesciunt ad mollitia quaerat, quos facere! Quidem tempora voluptatum vero porro est ad temporibus animi incidunt aut, possimus ipsum praesentium cum, commodi facere voluptate a rerum aliquam eaque sunt quisquam? Est expedita obcaecati quaerat cupiditate necessitatibus sint ea perferendis. Officia voluptate quo suscipit repellendus debitis nam et a totam, ad quasi ab autem unde officiis rem minus sit ea. Dignissimos odit praesentium neque aliquid debitis iste asperiores, iure accusamus quo amet dolorum eligendi aperiam rerum illum ab quaerat quasi assumenda itaque? Mollitia dignissimos ad fugiat inventore nesciunt consectetur aut sapiente culpa dolor enim, consequuntur saepe magni ipsa. Nam suscipit inventore, numquam omnis sequi nobis? Accusantium, excepturi voluptas? Iure a pariatur dolorem aspernatur commodi inventore, magnam cumque at repellat sequi tenetur dolor maxime, aliquam dicta repellendus nesciunt. Accusamus perspiciatis quo vel sint blanditiis consectetur aut commodi, dolor repudiandae necessitatibus amet atque in asperiores dolorum porro odit hic possimus ex at nam recusandae. Reprehenderit quis debitis possimus fuga rerum! Ea, temporibus.</p>
+
+    </p>
+  </div>
+</div>
+
+<script>
+  function clearAll() {
+    document.getElementById("reminder-list").innerHTML = "";
+  }
+</script>
+</body>
+</html>
